@@ -1,9 +1,7 @@
 {
   "name": "Select Resort Ops",
   "description": "Mobile-first resort operations PWA for Select School Travel at Hotel Uappala Sestriere (December 2026).",
-  "requestFramePermissions": [
-    "camera"
-  ],
+  "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]
