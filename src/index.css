@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "DM Serif Text", Georgia, serif;
+  --font-sans: "Nunito Sans", system-ui, -apple-system, sans-serif;
+  --font-ui: "Roboto", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: "Nunito Sans", system-ui, -apple-system, sans-serif;
+    color: #343739;
+    background-color: #ffffff;
+  }
+
+  h1, h2, .font-display {
+    font-family: "DM Serif Text", Georgia, serif;
+    text-wrap: balance;
+  }
+}
+
+.font-ui {
+  font-family: "Roboto", system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp scrollbars for dense alpine matrices */
+.ops-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.ops-scroll::-webkit-scrollbar-track {
+  background: #f2fbfa;
+}
+
+.ops-scroll::-webkit-scrollbar-thumb {
+  background: #c8dce0;
+  border-radius: 3px;
+}
+
+.ops-scroll::-webkit-scrollbar-thumb:hover {
+  background: #5ac5f1;
+}
+
+/* Printable 1-page Ski Week Timetable PDF styling */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    position: static !important;
+    inset: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  .timetable-page {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .timetable-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
